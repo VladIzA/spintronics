@@ -76,13 +76,13 @@ public:
             int thread_id = omp_get_thread_num();
             unsigned thread_seed = seed + thread_id * 9973;
             std::mt19937 local_rng(thread_seed);
-            std::uniform_real_distribution<double> dist_uniform(-1, 1);
 
+            std::normal_distribution<double> normal(0.0, 1.0);
             #pragma omp for
             for (int i = 0; i < total; ++i) {
-                Vector v(dist_uniform(local_rng),
-                         dist_uniform(local_rng),
-                         dist_uniform(local_rng));
+                Vector v(normal(local_rng),
+                         normal(local_rng),
+                         normal(local_rng));
                 spins[i] = v.normalized();
             }
         }
@@ -267,81 +267,12 @@ int main() {
 
     std::vector<Config> configs;
 
-
-    Config config0;
-    config0.K = 0.1;
-    config0.D = 0.01;
-    config0.Hz = 0.0;
-    config0.folder_name = "output_0";
-    //configs.push_back(config0);
-
-
     Config config1;
-    config1.K = 0.1;
-    config1.D = 0.01;
-    config1.Hz = 0.01;
-    config1.folder_name = "output_1";
-    //configs.push_back(config1);
-
-    /*
-    Config config2 = config1;
-    config2.K = 0.1;
-    config2.D = 0.01;
-    config2.Hz = -0.01;
-    config2.folder_name = "output_2";
-    configs.push_back(config2);
-
-    Config config3 = config1;
-    config3.K = 0.1;
-    config3.D = 0.05;
-    config3.Hz = 0.00;
-    config3.folder_name = "output_3";
-    configs.push_back(config3);
-
-    Config config4 = config1;
-    config4.K = 0.3;
-    config4.D = 0.01;
-    config4.Hz = 0.00;
-    config4.folder_name = "output_4";
-    configs.push_back(config4);
-
-    Config config5 = config1;
-    config5.K = 0.3;
-    config5.D = 0.05;
-    config5.Hz = 0.00;
-    config5.folder_name = "output_5";
-    configs.push_back(config5);
-
-    Config config6 = config1;
-    config6.K = 0.1;
-    config6.D = 0.01;
-    config6.Hz = 0.05;
-    config6.folder_name = "output_6";
-    configs.push_back(config6);
-
-
-    Config config7 = config1;
-    config7.K = -0.3;
-    config7.D = 0.01;
-    config7.Hz = 0.05;
-    config7.folder_name = "output_7";
-    configs.push_back(config7);
-
-    Config config8 = config1;
-    config8.K = -0.3;
-    config8.D = 0.01;
-    config8.Hz = -0.05;
-    config8.folder_name = "output_8";
-    configs.push_back(config8);
-
-     */
-
-    Config config9 = config1;
-    config9.K = 0.6;
-    config9.D = 0.02;
-    config9.Hz = 0.05;
-    config9.folder_name = "output_9";
-    configs.push_back(config9);
+    config1.K = 0.6;
+    config1.D = 0.02;
+    config1.Hz = 0.05;
+    config1.folder_name = "output";
+    configs.push_back(config1);
 
     for (auto& config : configs) {
         Simulation sim(config);
