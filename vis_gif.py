@@ -4,7 +4,7 @@ import glob
 import os
 from matplotlib.animation import FuncAnimation, PillowWriter
 
-files = sorted(glob.glob("output_9/step_*.txt"), 
+files = sorted(glob.glob("output/step_*.txt"), 
                key=lambda x: int(x.split('_')[-1].split('.')[0]))
 
 chunk_size = 400
@@ -44,7 +44,7 @@ for chunk_idx in range(num_chunks):
     ani = FuncAnimation(fig, update, frames=len(chunk_files), 
                         interval=100, blit=True)
                     
-    output_filename = f'output_9/animation_{chunk_idx+1:03d}.gif'
+    output_filename = f'output/animation_{chunk_idx+1:03d}.gif'
     ani.save(output_filename, writer=PillowWriter(fps=10))
     
     plt.close(fig)
